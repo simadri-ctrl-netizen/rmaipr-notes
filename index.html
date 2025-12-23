@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMAIPR Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .filter-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .search-box {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+        }
+
+        .content-section {
+            padding: 40px;
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .question-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2d3748;
+            flex: 1;
+        }
+
+        .marks-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .marks-1 {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .marks-5 {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .marks-10 {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .answer.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        .answer li {
+            margin-bottom: 8px;
+        }
+
+        .toggle-icon {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-left: 10px;
+            transition: transform 0.3s;
+        }
+
+        .question-card.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .no-results-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 RMAIPR Study Guide Simadri notes</h1>
+            <p class="subtitle">Research Methodology and Intellectual Property Rights</p>
+            <p class="subtitle">MITCS-105/MITDS-105 by Dr. T.S. Sinha</p>
+        </header>
+
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Questions</button>
+                <button class="filter-btn" data-filter="1">1 Mark Questions</button>
+                <button class="filter-btn" data-filter="5">5 Mark Questions</button>
+                <button class="filter-btn" data-filter="10">10 Mark Questions</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search questions...">
+            </div>
+        </div>
+
+        <div class="content-section" id="questionsContainer"></div>
+
+        <footer>
+            <p>© 2025 RMAIPR Study Guide | Click on any question to reveal the answer</p>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            // 1 MARK QUESTIONS
+            {
+                marks: 1,
+                question: "Define Research Methodology.",
+                answer: "Research Methodology is a dynamic process which requires logical and systematic plan to resolve any research-based problem. It means an approach to solve any problem hence attaining the desired goal with an acceptable performance."
+            },
+            {
+                marks: 1,
+                question: "What is Research according to Redman and Mory?",
+                answer: "According to Redman and Mory, Research is a systematic effort to gain new knowledge."
+            },
+            {
+                marks: 1,
+                question: "Define Patent.",
+                answer: "Patent is an exclusive right granted for an invention. The creation or research work marked for patent must be unpublished anywhere."
+            },
+            {
+                marks: 1,
+                question: "What is Intellectual Property Rights (IPR)?",
+                answer: "Intellectual Property Rights (IPR) is the rights given to the person over the creation of their minds. Exclusive rights are given for the creation over a certain period of time ranging from 15 to 20 years."
+            },
+            {
+                marks: 1,
+                question: "Define Hypothesis.",
+                answer: "Hypothesis deals with an assumption made for positive outcome. For example, watering a plant daily with an assumption that it will grow faster."
+            },
+            {
+                marks: 1,
+                question: "What is a Research Proposal?",
+                answer: "Research (Project) Proposal is a scientific document that describes a proposed project and its purpose, outcomes, and the steps that will be taken to complete the proposed/approved task."
+            },
+            {
+                marks: 1,
+                question: "What is Null Hypothesis?",
+                answer: "Null Hypothesis deals with the test that predicts no effect or no relationship between variables."
+            },
+            {
+                marks: 1,
+                question: "What does Learning mean in research context?",
+                answer: "Learning means a process of knowing the facts through Experiences (E) and Observations (O) for further Analysis (A) with an improvement in the overall Performances (P)."
+            },
+            {
+                marks: 1,
+                question: "What is Knowledge?",
+                answer: "Knowledge means a corpus of the entire learnings in any field of studies."
+            },
+            {
+                marks: 1,
+                question: "Define Descriptive Case Study.",
+                answer: "It is a detailed description of a particular situation or event that aims to provide a rich and nuanced understanding of the case without making any judgment or interpretations."
+            },
+
+            // 5 MARK QUESTIONS
+            {
+                marks: 5,
+                question: "Explain the three types of Research Methodology.",
+                answer: `The three types of Research Methodology are:
+                <ul>
+                    <li><strong>Quantitative Research:</strong> Deals by measuring with numeric values</li>
+                    <li><strong>Qualitative Research:</strong> Deals by observing without numeric values</li>
+                    <li><strong>Mixed-Method Research:</strong> Combination of both quantitative and qualitative research approaches</li>
+                </ul>
+                Additional types include Experimental research (100% practical oriented) and Case-study based research (deals with specific problems).`
+            },
+            {
+                marks: 5,
+                question: "List and explain the stages of Research Methodology.",
+                answer: `The stages of Research Methodology are:
+                <ul>
+                    <li><strong>Exploring or Searching:</strong> Initial phase of identifying research area</li>
+                    <li><strong>Investigating or Finding the voids:</strong> Identifying gaps with positive observations</li>
+                    <li><strong>Processing:</strong> For more elaborations and analytical illustrations</li>
+                    <li><strong>Creating or Developing:</strong> A product/mechanism/process as the final outcome</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "Describe the six levels of Bloom's Taxonomy.",
+                answer: `The six levels of Bloom's Taxonomy are:
+                <ul>
+                    <li><strong>BL#01 - REMEMBER (R):</strong> Recall, retain and recognize knowledge (e.g., define, identify, tell)</li>
+                    <li><strong>BL#02 - UNDERSTAND (U):</strong> Demonstrate or explain the meaning of knowledge/information (e.g., summarize, interpret, classify)</li>
+                    <li><strong>BL#03 - APPLY (A):</strong> Using abstractions/applying knowledge in concrete situations (e.g., describe with example)</li>
+                    <li><strong>BL#04 - ANALYZE (A):</strong> Breaking down a whole into components or parts (e.g., illustration with mathematical formulations)</li>
+                    <li><strong>BL#05 - EVALUATE (E):</strong> Putting parts together to form a new integrated whole (e.g., evaluate, solve, judge)</li>
+                    <li><strong>BL#06 - CREATE (C):</strong> Product/process development (e.g., design, modify, develop, invent)</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "What are the conditions for obtaining a Patent?",
+                answer: `The conditions for Intellectual Property Rights (IPR) - Patent are:
+                <ul>
+                    <li><strong>Practical Implementation:</strong> Must be able to implement practically rather than using theoretically</li>
+                    <li><strong>Clear Description:</strong> Must be clearly described about "How to Make and Use of the Invention"</li>
+                    <li><strong>Novelty:</strong> Must be new or novel (something not done before)</li>
+                    <li><strong>Non-Obvious:</strong> Must be "not obvious" (as related to a change to something already invented)</li>
+                </ul>
+                Patent websites: India - ipindia.gov.in; USA - uspto.gov; Australia - ipaustralia.gov.au`
+            },
+            {
+                marks: 5,
+                question: "List the seven types of Intellectual Property Rights (IPR).",
+                answer: `The seven types of Intellectual Property Rights (IPR) are:
+                <ul>
+                    <li>Patent</li>
+                    <li>Copyright</li>
+                    <li>Trademark</li>
+                    <li>Geographical Indicators</li>
+                    <li>Plant Varieties</li>
+                    <li>Industrial Design</li>
+                    <li>Semiconductor Integrated Circuit Layout Design</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "Explain the key criteria for selection of a Research Problem.",
+                answer: `The key criteria for selection of a Research Problem are:
+                <ul>
+                    <li><strong>Interest:</strong> The researcher should have genuine interest in the problem area</li>
+                    <li><strong>Expertise:</strong> Should possess necessary knowledge and skills</li>
+                    <li><strong>Data Availability:</strong> Required data should be accessible</li>
+                    <li><strong>Relevance:</strong> Problem should be relevant to current research needs</li>
+                    <li><strong>Ethics:</strong> Should maintain ethical standards in research</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "What are the various sources of Research Problems?",
+                answer: `Various sources of Research Problems include:
+                <ul>
+                    <li><strong>Interviews or Sessions:</strong> Through discussion with experts</li>
+                    <li><strong>Personal Experiences:</strong> In day-to-day life</li>
+                    <li><strong>Deductions from Theoretical Skills:</strong> Or knowledge gained</li>
+                    <li><strong>Interdisciplinary Perspective:</strong> From different fields of study</li>
+                    <li><strong>Relevant Literature:</strong> Review of existing research papers and books</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "Explain the types of Hypothesis in Research Methodology.",
+                answer: `The types of Hypothesis in Research Methodology are:
+                <ul>
+                    <li><strong>Null Hypothesis:</strong> Test that predicts no effect or no relationship between variables</li>
+                    <li><strong>Simple Hypothesis:</strong> Relationship between single dependent and independent variable</li>
+                    <li><strong>Directional Hypothesis:</strong> Expected direction to achieve relationships between variables</li>
+                    <li><strong>Complex Hypothesis:</strong> Relationship between two or more dependent and independent variables</li>
+                    <li><strong>Non-Directional Hypothesis:</strong> No prediction of exact direction to achieve relationships</li>
+                    <li><strong>Causal and Associative Hypothesis:</strong> Variation in one variable may change other variable</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "Describe the characteristics of Research.",
+                answer: `The characteristics of Research are:
+                <ul>
+                    <li><strong>Systematic:</strong> All steps must be inter-related one to another</li>
+                    <li><strong>Logical:</strong> Deals with principles of logic and its acceptance</li>
+                    <li><strong>Empirical:</strong> Conclusions based on evidences or observations</li>
+                    <li><strong>Objectivity:</strong> Step-wise aim of the research problem</li>
+                    <li><strong>Replicable or Reproducible and Transmittable:</strong> Reproducing mechanism for solving research problem</li>
+                    <li><strong>Quality Control:</strong> Accurate measurements</li>
+                    <li><strong>Potential Applications:</strong> Fruitful for the society</li>
+                </ul>`
+            },
+            {
+                marks: 5,
+                question: "What are the three types of Case Study based on Procedure of Inquiry?",
+                answer: `The three types of Case Study based on Procedure of Inquiry (POI) are:
+                <ul>
+                    <li><strong>Descriptive Case Study:</strong> Detailed description of a particular situation providing rich understanding without judgment</li>
+                    <li><strong>Evaluative Case Study:</strong> Deals with effectiveness of a particular program or intervention, commonly applied in Education, Social Work, and Public Health Care</li>
+                    <li><strong>Interpretative Case Study:</strong> Seeks to understand the meaning of a particular situation and behavior of participants, commonly applied in Sociology and Education</li>
+                </ul>`
+            },
+
+            // 10 MARK QUESTIONS
+            {
+                marks: 10,
+                question: "Explain the complete Research Process Steps with details.",
+                answer: `The Research Process Steps are:
+                <ul>
+                    <li><strong>1. Identify the Problem:</strong> Clearly define the research problem to be addressed</li>
+                    <li><strong>2. Evaluate or Explore the Literature:</strong> Review existing research related to the problem</li>
+                    <li><strong>3. Create Hypothesis:</strong> Make assumptions for positive outcomes (e.g., watering plants daily assuming faster growth)</li>
+                    <li><strong>4. Designing:</strong> Develop mechanism for construction of products, electronic circuits, or layouts</li>
+                    <li><strong>5. Describe the Population:</strong> Define complete set of people with specialized characteristics. A subset is a Sample. Population is described using Geographical Indicators</li>
+                    <li><strong>6. Data Collection:</strong> Gather relevant data systematically</li>
+                    <li><strong>7. Data Analysis:</strong> Analyze collected data using appropriate methods</li>
+                    <li><strong>8. Report-Writing:</strong> Document findings and conclusions comprehensively</li>
+                </ul>
+                This systematic approach ensures thorough investigation and valid conclusions.`
+            },
+            {
+                marks: 10,
+                question: "Describe the components of Research Methodology in detail.",
+                answer: `The components of Research Methodology include:
+                <ul>
+                    <li><strong>Abstract or Summary:</strong> Brief overview of the entire research work</li>
+                    <li><strong>Introduction:</strong> Background and context of the research problem</li>
+                    <li><strong>Review of Literature:</strong> Comprehensive analysis of related existing research</li>
+                    <li><strong>Problem Statement and Solution Methodology:</strong> Clear definition of problem with mathematical formulations and proposed solutions</li>
+                    <li><strong>Results and Discussions:</strong> Presentation of findings with detailed analysis and interpretations</li>
+                    <li><strong>Conclusions and Further Scope:</strong> Summary of key findings and suggestions for future research directions</li>
+                    <li><strong>References:</strong> Citations of all sources used in completing the research</li>
+                </ul>
+                Each component plays a crucial role in presenting comprehensive research work.`
+            },
+            {
+                marks: 10,
+                question: "Explain the complete steps involved in conducting Research.",
+                answer: `The steps involved in Research are:
+                <ul>
+                    <li><strong>1. Choose a Subject Topic/Title:</strong> Select appropriate research area</li>
+                    <li><strong>2. Perform Literature Survey:</strong> Review existing work comprehensively</li>
+                    <li><strong>3. Define and Formulate Specific Objectives:</strong> Set clear research goals</li>
+                    <li><strong>4. Prepare Synopsis:</strong> Create research outline</li>
+                    <li><strong>5. Procure Suitable Apparatus/Material/Tools/Systems:</strong> Arrange necessary resources</li>
+                    <li><strong>6. Design Experimental Setup:</strong> Plan practical implementation</li>
+                    <li><strong>7. Preliminary Experiments:</strong> Conduct initial trials</li>
+                    <li><strong>8. Execute Research Work:</strong> Carry out main research activities</li>
+                    <li><strong>9. Accurate Measurements/Data Collection:</strong> Gather precise data</li>
+                    <li><strong>10. Data Analysis and Error Compounding:</strong> Process and analyze data</li>
+                    <li><strong>11. Hypothesis Testing and Verification:</strong> Validate assumptions</li>
+                    <li><strong>12. Results and Discussion:</strong> Present findings</li>
+                    <li><strong>13. Generalization, Interpretation and Drawing Conclusions:</strong> Derive final insights</li>
+                    <li><strong>14. Preparation of Research Report/Thesis:</strong> Document complete work</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Describe the Important Features of Research Design and explain the Methods of Case Study Research.",
+                answer: `<strong>Important Features of Research Design:</strong>
+                <ul>
+                    <li><strong>Planning:</strong> Specifying sources and types of information relevant to research problem</li>
+                    <li><strong>Strategy:</strong> Determining approach for gathering and analyzing data</li>
+                    <li><strong>Time and Budget:</strong> Studies based on completion time and financial constraints</li>
+                </ul>
+                
+                <strong>Research Design Methods:</strong>
+                <ul>
+                    <li><strong>Social Survey:</strong> Collecting data from large samples using standardized questionnaires</li>
+                    <li><strong>Follow-up Studies:</strong> Observing individuals who underwent specific intervention over time</li>
+                </ul>
+                
+                <strong>Types of Case Studies:</strong>
+                <ul>
+                    <li><strong>Correlational/Causal-Comparative:</strong> Quantitative study investigating relationships between variables</li>
+                    <li><strong>Experimental/Quasi-Experimental:</strong> Manipulating independent variables to observe effects</li>
+                    <li><strong>Historical Research:</strong> Studying past events using qualitative and quantitative data</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Explain the Writing Hypothesis Strategy and Values and Ethics in Research.",
+                answer: `<strong>Writing Hypothesis Strategy in Research:</strong>
+                <ul>
+                    <li><strong>Must Predict Relationships and Outcome:</strong> Clear prediction of expected results</li>
+                    <li><strong>Must be Simple and Concise:</strong> Avoid excessive wordiness</li>
+                    <li><strong>Must be Clear with NO AMBIGUITY:</strong> Unambiguous statement</li>
+                    <li><strong>Must be Observable and Testable:</strong> Can be verified through experiments</li>
+                    <li><strong>Must be Relevant and Specific:</strong> Directly related to research problem</li>
+                </ul>
+                
+                <strong>Values and Ethics of Research:</strong>
+                <ul>
+                    <li><strong>Authorship:</strong> All authors must be directly involved in entire work</li>
+                    <li><strong>Plagiarism-Free:</strong> Research work must be 90% to 100% unique</li>
+                    <li><strong>Ethical Authorship:</strong> Should follow values and ethics of every authorship</li>
+                    <li><strong>Integrity:</strong> Maintain honesty and transparency throughout research</li>
+                    <li><strong>Proper Attribution:</strong> Give credit to all sources and contributors</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Explain the detailed structure for Research Article (Journal Paper) Writing.",
+                answer: `<strong>Research Article Writing Steps:</strong>
+                <ul>
+                    <li><strong>1. Find Suitable/Specified Journals:</strong> Identify appropriate publication venues</li>
+                    <li><strong>2. Get Copy of Instructions to Authors:</strong> Varies journal to journal</li>
+                    <li><strong>3. Prepare Article as Per Instructions:</strong> Generally MS Word/LaTeX formats</li>
+                    <li><strong>4. Select Suitable Titles, Authors and Affiliations:</strong> Proper identification</li>
+                    <li><strong>5. Abstract and Keywords:</strong> Focus on main highlights</li>
+                    <li><strong>6. Novelty Statements:</strong> Highlight unique contributions</li>
+                    <li><strong>7. Introduction:</strong> Background and context</li>
+                    <li><strong>8. Literature Survey:</strong> Related work analysis</li>
+                    <li><strong>9. Materials and Methods:</strong> Along with mathematical formulations</li>
+                    <li><strong>10. Results and Discussions:</strong> Present findings with analysis</li>
+                    <li><strong>11. Conclusions and Future Scope:</strong> Summary and future directions</li>
+                    <li><strong>12. Acknowledgements:</strong> If any</li>
+                    <li><strong>13. References:</strong> All cited sources</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Describe the Research Report (Thesis) Writing Steps and Structure.",
+                answer: `<strong>Research Report (Thesis) Writing Steps:</strong>
+                <ul>
+                    <li><strong>Introduction and Statement of Problem:</strong> Background and problem definition</li>
+                    <li><strong>Review of Relevant Literature:</strong> Comprehensive literature analysis</li>
+                    <li><strong>Statement of Hypothesis or Research Objectives:</strong> Clear objectives</li>
+                    <li><strong>Theoretical Profile:</strong> Based on research problem</li>
+                    <li><strong>Description of Research Design:</strong> Methodology approach</li>
+                    <li><strong>Description of Experimental Design:</strong> Practical implementation</li>
+                    <li><strong>Description of Measurement and Data Analysis:</strong> Data handling procedures</li>
+                    <li><strong>Error Compounding:</strong> Analysis of errors</li>
+                    <li><strong>Presentation of Results:</strong> Findings display</li>
+                    <li><strong>Discussion and Comparative Analysis:</strong> With other researchers' work</li>
+                    <li><strong>Conclusion, Limitations and Implications:</strong> Summary and scope</li>
+                    <li><strong>Suggestions for Future Work:</strong> Research directions</li>
+                    <li><strong>Acknowledgements:</strong> If any</li>
+                    <li><strong>Bibliography (References Cited):</strong> All sources</li>
+                    <li><strong>Appendixes:</strong> If any</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Explain the reasons for doing Research and ways of choosing a research subject/topic.",
+                answer: `<strong>Reasons for Doing Research:</strong>
+                <ul>
+                    <li><strong>1. Face Challenges:</strong> Desire to solve unsolved problems</li>
+                    <li><strong>2. Intellectual Joy:</strong> Satisfaction from creative work</li>
+                    <li><strong>3. Focus on Key Factors:</strong>
+                        - Validate Intuition (through knowledge or supervisor help)
+                        - Improve Methods/Process or Develop Algorithm
+                        - Publish in peer-reviewed journals with good impact factor or Patent the work
+                    </li>
+                    <li><strong>4. Service to Society:</strong> Contribute to well-being of human-mankind</li>
+                    <li><strong>5. Career Advancement:</strong> Obtain research degree for good employment</li>
+                </ul>
+                
+                <strong>Ways of Choosing Subject/Topic/Title:</strong>
+                <ul>
+                    <li><strong>Based on Basic Idea:</strong> Initial concept or thought</li>
+                    <li><strong>Based on Experience:</strong> Personal professional experience</li>
+                    <li><strong>Based on Reading/Writing/Learning Skills:</strong> Academic expertise</li>
+                    <li><strong>Based on Originality:</strong> Novel contribution to the field</li>
+                </ul>`
+            },
+            {
+                marks: 10,
+                question: "Describe the complete structure and contents of a Research (Project) Proposal.",
+                answer: `<strong>Contents of Research (Project) Proposal:</strong>
+                <ul>
+                    <li><strong>Cover Page:</strong> Title (max 15-20 words), names and affiliations of PI/Co-PI, institutional details, contact information, signatures</li>
+                    <li><strong>Introduction:</strong> Overall briefing justifying the title, "need for study" or "abstract"</li>
+                    <li><strong>Review of Literature:</strong> Main areas justifying research title with recent citations</li>
+                    <li><strong>Aims and Objectives:</strong> Main aim and specific objectives</li>
+                    <li><strong>Research Design and Method:</strong> Detailed process of design and relevant methods</li>
+                    <li><strong>Ethical Considerations:</strong> Participants protection and rights</li>
+                    <li><strong>Budget:</strong> Financial support details with year-wise breakdown (Apr-Mar)</li>
+                    <li><strong>Appendices:</strong> Acknowledgements/database/scripts</li>
+                    <li><strong>References:</strong> Journal papers with good impact factor</li>
+                </ul>
+                
+                <strong>Four Sections (A/B/C/D):</strong>
+                Section A: Investigator details, total grant required
+                Section B: Detailed research plan with objectives
+                Section C: Certificates and terms
+                Section D: Bio-data of investigators`
+            },
+            {
+                marks: 10,
+                question: "Explain Literature Search approach, Objectives of Research, and Values and Ethics.",
+                answer: `<strong>Literature Search (Bottom-up approach):</strong>
+                <ul>
+                    <li><strong>Get the Idea and Check Originality:</strong> Ensure novelty</li>
+                    <li><strong>Get Research Articles:</strong> Read along with references</li>
+                    <li><strong>Find Gap Areas or Voids:</strong> Identify research opportunities</li>
+                    <li><strong>Find Obsolete Measurements:</strong> Areas needing improvement</li>
+                </ul>
+                
+                <strong>Define Objectives Based on:</strong>
+                <ul>
+                    <li><strong>Simple Words:</strong> Express clearly</li>
+                    <li><strong>Limit Variables/Skills:</strong> Focus on essential requirements</li>
+                    <li><strong>Take Help:</strong> From supervisors/seniors/experienced researchers</li>
+                </ul>
+                
+                <strong>Values and Ethics of Research:</strong>
+                <ul>
+                    <li><strong>All Authors Must be Directly Involved:</strong> In entire research work</li>
+                    <li><strong>Research Must be Free from Plagiarism:</strong> 90% to 100% uniqueness</li>
+                    <li><strong>Follow Values and Ethics:</strong> Of every authorship</li>
+                </ul>`
+            },
+        ];
+
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            
+            let filteredQuestions = questions.filter(q => {
+                const matchesFilter = currentFilter === 'all' || q.marks == currentFilter;
+                const matchesSearch = q.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                    q.answer.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filteredQuestions.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <h2>No questions found</h2>
+                        <p>Try adjusting your filters or search term</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredQuestions.map((q, index) => `
+                <div class="question-card" onclick="toggleAnswer(${index})">
+                    <div class="question-header">
+                        <div class="question-text">${q.question}</div>
+                        <span class="marks-badge marks-${q.marks}">${q.marks} Mark${q.marks > 1 ? 's' : ''}</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="answer" id="answer-${index}">
+                        ${q.answer}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
+            const card = answer.closest('.question-card');
+            
+            answer.classList.toggle('show');
+            card.classList.toggle('expanded');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderQuestions();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            searchTerm = e.target.value;
+            renderQuestions();
+        });
+
+        renderQuestions();
+    </script>
+</body>
+</html>
